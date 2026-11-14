@@ -41,11 +41,7 @@ title: Jen Wilson
   {% assign sorted_papers = site.papers | sort: 'order' %}
   {% for paper in sorted_papers %}
     <li class="resume-item">
-      <div class="authors">
-      {% if paper.authors %}
-        <span class="authors">{{ paper.authors | join: ", " }} </span>
-      {% endif %}
-      </div>
+
       <div class="resume-info">
         <!-- {% if paper.link %}
           <h2><a href="{{ paper.link | relative_url }}">{{ paper.title }}</a></h2>
@@ -53,7 +49,7 @@ title: Jen Wilson
           {{ paper.title }}
         {% endif %} -->
         {% assign paper_target = paper.link | default: paper.url %}
-
+        
         {% if paper.thumbnail %}
           <a href="{{ paper_target | relative_url }}">
             <img src="{{ paper.thumbnail | relative_url }}" alt="{{ paper.title }} thumbnail" class="project-thumb-right">
@@ -61,7 +57,13 @@ title: Jen Wilson
         {% endif %}
 
         <b><a href="{{ paper_target | relative_url }}" {% if paper.link %}target="_blank" rel="noopener"{% endif %}>{{ paper.title }}</a></b>
-      <br>
+
+              <div class="authors">
+      {% if paper.authors %}
+        <span class="authors">{{ paper.authors | join: ", " }} </span>
+      {% endif %}
+      </div>
+
         {{ paper.journal }}
         {% if paper.date %}
 
@@ -77,7 +79,7 @@ title: Jen Wilson
       {% if paper.description %}
         <p><br><span class="paper-abstract">{{ paper.description }}</span></p>
       {% endif %}
-      {% if paper.link %}
+      <!-- {% if paper.link %}
               <br>
         <span style="color: #007acc; font-weight: normal;">
           <a href="{{ paper.link | relative_url }}" 
@@ -90,7 +92,7 @@ title: Jen Wilson
           </a>
         </span>
 
-    {% endif %}
+    {% endif %} -->
     </div>
     </li>
   {% endfor %}

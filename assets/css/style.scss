@@ -139,9 +139,13 @@ main.content {
 /* ========== paper styles ========== */
 .paper-abstract {
   display: block;
-  margin-left: 5%;
-  margin-right: 5%;
+  margin-left: 2%;
+  margin-right: 2%;
   text-align: justify;
+}
+
+.authors{
+  font-weight: bold;
 }
 
 /* ========== project styles ========== */
